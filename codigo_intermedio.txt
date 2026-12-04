@@ -1,0 +1,52 @@
+CODIGO INTERMEDIO GENERADO A PARTIR DEL CODIGO FUENTE
+==================================================
+
+ALGORITMOS Y NOTACIONES DEL CODIGO INTERMEDIO
+--------------------------------------------
+1. Notacion de tres direcciones: cada operacion se representa como destino := operando1 operador operando2.
+2. Temporales: se usan nombres t0, t1, t2, ... para guardar subexpresiones intermedias.
+3. Traduccion por AST: el algoritmo recorre el arbol sintactico y reduce cada nodo operador a una instruccion temporal.
+4. Control de flujo: se emplean etiquetas Lx para si, ir a y ciclos mientras.
+5. Asignaciones: cada declaracion y cada actualizacion se emite como variable := expresion.
+
+CODIGO FUENTE
+-------------
+pf2025
+ProgramaPrueba
+decl
+entero a = 80;
+entero b = 90;
+entero c = 80;
+entero d = 90;
+inicio
+d = (a+b+c+d)/4;
+si (d>69)
+    imprimir("Pasaste, felicidades!!!");
+sino
+    imprimir("Reprobado");
+fin
+
+CODIGO INTERMEDIO
+-----------------
+a := 80
+b := 90
+c := 80
+d := 90
+t0 := a + b
+t1 := t0 + c
+t2 := t1 + d
+t3 := t2 / 4
+d := t3
+
+TRIPLOS
+-------
+instruccion | op | arg1 | arg2
+0 | = | 80 | -
+1 | = | 90 | -
+2 | = | 80 | -
+3 | = | 90 | -
+4 | + | a | b
+5 | + | t0 | c
+6 | + | t1 | d
+7 | / | t2 | 4
+8 | = | t3 | -

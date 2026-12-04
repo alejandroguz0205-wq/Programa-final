@@ -1,0 +1,4 @@
+a : tipo=entero, valor=80, linea=4, columna=8
+b : tipo=entero, valor=90, linea=5, columna=8
+c : tipo=entero, valor=80, linea=6, columna=8
+d : tipo=entero, valor=a + b + c + d / 4, linea=7, columna=8

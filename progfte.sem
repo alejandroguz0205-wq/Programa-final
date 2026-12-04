@@ -1,0 +1,64 @@
+ANALISIS SEMANTICO EXITOSO
+
+TABLA DE SIMBOLOS
+- a: tipo=entero, valor=80, linea=4, columna=8
+- b: tipo=entero, valor=90, linea=5, columna=8
+- c: tipo=entero, valor=80, linea=6, columna=8
+- d: tipo=entero, valor=a + b + c + d / 4, linea=7, columna=8
+
+ACCIONES SEMANTICAS
+- Declaracion valida: a : entero (linea 4, col 8)
+- Asignacion valida: a (entero) = 80 (entero)
+- Declaracion valida: b : entero (linea 5, col 8)
+- Asignacion valida: b (entero) = 90 (entero)
+- Declaracion valida: c : entero (linea 6, col 8)
+- Asignacion valida: c (entero) = 80 (entero)
+- Declaracion valida: d : entero (linea 7, col 8)
+- Asignacion valida: d (entero) = 90 (entero)
+- Operacion valida: entero + entero -> entero
+- Operacion valida: entero + entero -> entero
+- Operacion valida: entero + entero -> entero
+- Operacion valida: entero / entero -> entero
+- Asignacion valida: d (entero) = a + b + c + d / 4 (entero)
+- Operacion valida: entero > entero -> booleano
+- Condicion valida en 'si': d > 69 -> booleano
+- Funcion valida: imprimir(cadena)
+- Funcion valida: imprimir(cadena)
+
+PILA SEMANTICA
+- PUSH 80 -> entero | pila: [entero]
+- POP inicializacion de a -> entero | pila: [vacia]
+- PUSH 90 -> entero | pila: [entero]
+- POP inicializacion de b -> entero | pila: [vacia]
+- PUSH 80 -> entero | pila: [entero]
+- POP inicializacion de c -> entero | pila: [vacia]
+- PUSH 90 -> entero | pila: [entero]
+- POP inicializacion de d -> entero | pila: [vacia]
+- PUSH a -> entero | pila: [entero]
+- PUSH b -> entero | pila: [entero, entero]
+- POP b -> entero | pila: [entero]
+- POP a -> entero | pila: [vacia]
+- PUSH a + b -> entero | pila: [entero]
+- PUSH c -> entero | pila: [entero, entero]
+- POP c -> entero | pila: [entero]
+- POP a + b -> entero | pila: [vacia]
+- PUSH a + b + c -> entero | pila: [entero]
+- PUSH d -> entero | pila: [entero, entero]
+- POP d -> entero | pila: [entero]
+- POP a + b + c -> entero | pila: [vacia]
+- PUSH a + b + c + d -> entero | pila: [entero]
+- PUSH 4 -> entero | pila: [entero, entero]
+- POP 4 -> entero | pila: [entero]
+- POP (a + b + c + d) -> entero | pila: [vacia]
+- PUSH (a + b + c + d) / 4 -> entero | pila: [entero]
+- POP asignacion de d -> entero | pila: [vacia]
+- PUSH d -> entero | pila: [entero]
+- PUSH 69 -> entero | pila: [entero, entero]
+- POP 69 -> entero | pila: [entero]
+- POP d -> entero | pila: [vacia]
+- PUSH d > 69 -> booleano | pila: [booleano]
+- POP condicion de si -> booleano | pila: [vacia]
+- PUSH "Pasaste, felicidades!!!" -> cadena | pila: [cadena]
+- POP argumento de imprimir -> cadena | pila: [vacia]
+- PUSH "Reprobado" -> cadena | pila: [cadena]
+- POP argumento de imprimir -> cadena | pila: [vacia]

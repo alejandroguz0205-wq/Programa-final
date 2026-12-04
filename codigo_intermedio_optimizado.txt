@@ -1,0 +1,103 @@
+CODIGO INTERMEDIO OPTIMIZADO
+===========================
+
+source_sha256=a42405a31298fa967fb8f9e5bd8bc8455f81de9b6354625e371aa04af635d7b2
+intermediate_sha256=ea6f4549911718c6bdd0d199e2d72e8ec51b725c4611d2bdbb341dd64ddd36d1
+
+DETECCION DE CAMBIOS
+--------------------
+Se revisan las huellas digitales del codigo fuente y del codigo intermedio. Si cualquiera de ellas cambia, el archivo se vuelve a generar y se marca la diferencia.
+Estado: NO HUBO CAMBIOS DETECTADOS.
+
+OPTIMIZACIONES REALIZADAS
+-------------------------
+1. Propagacion de constantes: reemplaza variables que contienen valores constantes por su valor exacto en instrucciones posteriores.
+2. Compactacion de constantes: evalua operaciones numericas posibles como 4 - 2 -> 2 para evitar trabajo innecesario.
+3. Reduccion de potencias: si aparece un patron x * 2, se reescribe como x + x; este caso se aplica como simplificacion algebraica cuando la forma lo permite.
+4. Subexpresiones comunes: se reutiliza una expresion ya calculada cuando aparece repetida, evitando duplicar instrucciones redundantes.
+5. Expansion de bucles: cuando la condicion del bucle es constante, el flujo se simplifica y se elimina trabajo que no aporta valor.
+6. Reduccion de frecuencia: se consolidan asignaciones y saltos para disminuir ejecuciones innecesarias en la secuencia del bloque.
+7. Eliminacion de instrucciones redundantes: el bloque conserva solo las operaciones necesarias para la semantica del programa.
+8. Eliminacion de variables muertas: se borran asignaciones a variables que no se leen mas adelante, evitando almacenamiento inutil.
+9. Optimizacion del flujo de control: simplifica saltos condicionales con condiciones constantes y mantiene los saltos relevantes.
+10. Simplificaciones algebraicas: se normalizan expresiones y se toman decisiones cuando la operacion puede resolverse sin cambiar el resultado.
+
+CODIGO FUENTE
+-------------
+pf2025
+ProgramaPrueba
+decl
+entero a = 80;
+entero b = 90;
+entero c = 80;
+entero d = 90;
+inicio
+d = (a+b+c+d)/4;
+si (d>69)
+    imprimir("Pasaste, felicidades!!!");
+sino
+    imprimir("Reprobado");
+fin
+
+CODIGO INTERMEDIO ORIGINAL
+-------------------------
+CODIGO INTERMEDIO GENERADO A PARTIR DEL CODIGO FUENTE
+==================================================
+
+ALGORITMOS Y NOTACIONES DEL CODIGO INTERMEDIO
+--------------------------------------------
+1. Notacion de tres direcciones: cada operacion se representa como destino := operando1 operador operando2.
+2. Temporales: se usan nombres t0, t1, t2, ... para guardar subexpresiones intermedias.
+3. Traduccion por AST: el algoritmo recorre el arbol sintactico y reduce cada nodo operador a una instruccion temporal.
+4. Control de flujo: se emplean etiquetas Lx para si, ir a y ciclos mientras.
+5. Asignaciones: cada declaracion y cada actualizacion se emite como variable := expresion.
+
+CODIGO FUENTE
+-------------
+pf2025
+ProgramaPrueba
+decl
+entero a = 80;
+entero b = 90;
+entero c = 80;
+entero d = 90;
+inicio
+d = (a+b+c+d)/4;
+si (d>69)
+    imprimir("Pasaste, felicidades!!!");
+sino
+    imprimir("Reprobado");
+fin
+
+CODIGO INTERMEDIO
+-----------------
+a := 80
+b := 90
+c := 80
+d := 90
+t0 := a + b
+t1 := t0 + c
+t2 := t1 + d
+t3 := t2 / 4
+d := t3
+
+TRIPLOS
+-------
+instruccion | op | arg1 | arg2
+0 | = | 80 | -
+1 | = | 90 | -
+2 | = | 80 | -
+3 | = | 90 | -
+4 | + | a | b
+5 | + | t0 | c
+6 | + | t1 | d
+7 | / | t2 | 4
+8 | = | t3 | -
+
+CODIGO INTERMEDIO OPTIMIZADO
+----------------------------
+a := 80
+b := 90
+t3 := 85.0
+
+FIN DE OPTIMIZACION

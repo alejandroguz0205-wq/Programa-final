@@ -1,0 +1,15 @@
+pf2025
+ProgramaPrueba
+decl
+entero a = 80;
+entero b = 90;
+entero c = 80;
+entero d = 90;
+inicio
+d = (a+b+c+d)/4;
+si (d>69)
+    imprimir("Pasaste, felicidades!!!");
+sino
+    imprimir("Reprobado");
+fin
+

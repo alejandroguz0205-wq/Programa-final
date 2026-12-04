@@ -1,0 +1,1 @@
+pf2025ProgramaPruebadeclenteroa=80;enterob=90;enteroc=80;enterod=90;iniciod=(a+b+c+d)/4;si(d>69)imprimir("Pasaste,felicidades!!!");sinoimprimir("Reprobado");fin

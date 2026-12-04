@@ -1,0 +1,166 @@
+;=============================================================
+; LIBRERÍA DE MACROS: libreria.lib (COMPATIBILIDAD ABSOLUTA)
+;=============================================================
+
+;*** muestra: Muestra una cadena de texto
+muestra MACRO texto
+    LEA DX, texto
+    MOV AH, 09H
+    INT 21H
+ENDM
+
+;*** cls: Limpia la pantalla
+cls MACRO
+    MOV AH, 00H
+    MOV AL, 03H
+    INT 10H
+ENDM
+
+;*** getche: Espera una tecla con eco
+getche MACRO
+    MOV AH, 08H
+    INT 21H
+ENDM
+
+;*** gotoxy: Posiciona el cursor en las coordenadas (x, y)
+gotoxy MACRO x, y
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, x
+    MOV DH, y
+    INT 10H
+ENDM
+
+;*** unc: Imprime un solo carácter
+unc MACRO c
+    MOV DL, c
+    MOV AH, 02H
+    INT 21H
+ENDM
+
+;*** uncxy: Escribe un carácter en la posición (x, y)
+uncxy MACRO caracter, col, fil
+    ; Expansión directa para evitar errores de anidamiento en EMU8086
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, col
+    MOV DH, fil
+    INT 10H
+    
+    MOV DL, caracter
+    MOV AH, 02H
+    INT 21H
+ENDM
+
+;*** pushr: Guarda registros en la pila
+pushr MACRO
+    PUSH AX
+    PUSH BX
+    PUSH CX
+    PUSH DX
+ENDM
+
+;*** popr: Recupera registros de la pila
+popr MACRO
+    POP DX
+    POP CX
+    POP BX
+    POP AX
+ENDM
+
+;*** linea: Dibuja una línea horizontal
+linea MACRO xi, xf, y, cm
+LOCAL ciclo
+    pushr
+    MOV CL, xi
+ciclo:
+    ; Posicionar cursor de forma directa
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, CL
+    MOV DH, y
+    INT 10H
+    
+    ; Imprimir carácter de forma directa
+    MOV DL, cm
+    MOV AH, 02H
+    INT 21H
+    
+    INC CL
+    MOV DL, xf
+    CMP CL, DL
+    JBE ciclo
+    popr
+ENDM
+
+;*** marco: Dibuja un marco completo
+marco MACRO xi, xf, yi, yf, cm
+LOCAL sup, inf, izq, der
+    pushr
+    
+    ; Línea superior
+    MOV CL, xi
+sup:
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, CL
+    MOV DH, yi
+    INT 10H
+    MOV DL, cm
+    MOV AH, 02H
+    INT 21H
+    INC CL
+    MOV DL, xf
+    CMP CL, DL
+    JBE sup
+
+    ; Línea inferior
+    MOV CL, xi
+inf:
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, CL
+    MOV DH, yf
+    INT 10H
+    MOV DL, cm
+    MOV AH, 02H
+    INT 21H
+    INC CL
+    MOV DL, xf
+    CMP CL, DL
+    JBE inf
+    
+    ; Lateral izquierdo
+    MOV CH, yi
+izq:
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, xi
+    MOV DH, CH
+    INT 10H
+    MOV DL, cm
+    MOV AH, 02H
+    INT 21H
+    INC CH
+    MOV DL, yf
+    CMP CH, DL
+    JBE izq
+    
+    ; Lateral derecho
+    MOV CH, yi
+der:
+    MOV AH, 02H
+    MOV BH, 00H
+    MOV DL, xf
+    MOV DH, CH
+    INT 10H
+    MOV DL, cm
+    MOV AH, 02H
+    INT 21H
+    INC CH
+    MOV DL, yf
+    CMP CH, DL
+    JBE der
+    
+    popr
+ENDM

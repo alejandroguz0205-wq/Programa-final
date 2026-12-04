@@ -1,0 +1,8 @@
+keyb sp
+mount c: c:/TASM
+c:
+TASM pf
+TLINK pf
+pf
+
+pegar uno por uno en dosbox

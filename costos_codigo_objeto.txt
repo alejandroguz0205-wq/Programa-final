@@ -1,0 +1,106 @@
+﻿COSTO DE OPERACIONES: PROMEDIO DE 4 UNIDADES
+============================================
+
+Archivo analizado: promedio_4_unidades_dosbox.asm
+
+MODELO DE COSTOS
+----------------
+Se toman los valores de la tabla de referencia proporcionada:
+- Lectura de memoria (LD): costo 2.
+- Escritura en memoria (ST): costo 2.
+- Suma (ADD): costo 1.
+
+La tabla no asigna costo a instrucciones propias de 8086 como MOV inmediato, LEA,
+CMP, saltos, llamadas, interrupciones, MUL, DIV, XOR, SUB, INC, PUSH, POP ni RET.
+Esas instrucciones se identifican como costo no especificado (C[op]); no se les
+asigna un valor inventado. Las directivas y etiquetas no ejecutan operaciones y
+no se contabilizan.
+
+OPERACIONES DE MEMORIA Y SUMA
+-----------------------------
+INSTRUCCION / OPERACION       DESARROLLO                           COSTO
+MOV u1, AX                    u1 = AX (guarda U1 en memoria)          2
+MOV u2, AX                    u2 = AX (guarda U2 en memoria)          2
+MOV u3, AX                    u3 = AX (guarda U3 en memoria)          2
+MOV u4, AX                    u4 = AX (guarda U4 en memoria)          2
+MOV AX, u1                    AX = u1 (lee U1 de memoria)             2
+ADD AX, u2                    AX = AX + u2                            1 + 2*
+ADD AX, u3                    AX = AX + u3                            1 + 2*
+ADD AX, u4                    AX = AX + u4                            1 + 2*
+MOV promedio, AX              promedio = AX (guarda promedio)          2
+MOV AX, promedio              AX = promedio (para imprimir)            2
+MOV AX, promedio              AX = promedio (para comparar)            2
+
+*En los tres ADD con operando en memoria, se cuenta el ADD (1) y la lectura del
+operando (2), siguiendo por separado los costos ADD y LD de la tabla.
+
+En total, el costo conocido de memoria es:
+- 6 lecturas x 2 = 12
+- 5 escrituras x 2 = 10
+- 3 sumas del acumulado de calificaciones x 1 = 3
+Subtotal conocido de la parte principal = 25 unidades.
+
+OTRAS OPERACIONES DEL PROGRAMA
+------------------------------
+OPERACION / INSTRUCCIONES               FUNCION                         COSTO
+LEA DX, msg1/msg2/msg3/msg4             Obtiene direccion del mensaje      C[LEA]
+LEA DX, msgProm/msgPasa/msgNoPasa       Obtiene direccion del mensaje      C[LEA]
+MOV AH, valor; MOV BL, 4/10              Carga constantes en registros      C[MOV]
+MOV DS, AX                               Inicializa segmento de datos       C[MOV]
+INT 21h                                  Entrada/salida DOS                 C[INT]
+CALL LEER_NUMERO                         Invoca rutina de captura           C[CALL]
+CALL IMPRIMIR_NUMERO                     Invoca rutina de impresion          C[CALL]
+MOV AH, 1; INT 21h                       Lee un caracter digitado            C[INT] + C[MOV]
+CMP AL, 0Dh; JE FIN_LECTURA               Detecta Enter                       C[CMP] + C[JE]
+CMP AL, '0'; JB LEER_CARACTER             Filtra caracteres menores           C[CMP] + C[JB]
+CMP AL, '9'; JA LEER_CARACTER             Filtra caracteres mayores           C[CMP] + C[JA]
+SUB AL, '0'                               Convierte ASCII a digito             C[SUB]
+XOR AH, AH                                Limpia AH                            C[XOR]
+MOV CX, AX; MOV AX, BX                    Mueve datos entre registros          2 x C[MOV]
+MOV DX, 10; MUL DX                        Acumula digitos en base 10           C[MOV] + C[MUL]
+ADD AX, CX; MOV BX, AX                    Acumula y guarda el numero           1 + C[MOV]
+MOV AX, BX; RET                           Devuelve la calificacion             C[MOV] + C[RET]
+MOV BL, 4; DIV BL                         Divide la suma entre cuatro           C[MOV] + C[DIV]
+XOR AH, AH                                Limpia residuo antes de guardar       C[XOR]
+CMP AX, 70; JAE APROBADO                  Comprueba si promedio >= 70           C[CMP] + C[JAE]
+JMP FIN                                   Salto a salida                        C[JMP]
+MOV AH, 4Ch; INT 21h                      Termina el programa                   C[MOV] + C[INT]
+XOR BX, BX / XOR CX, CX / XOR DX, DX      Inicializa registros                 3 x C[XOR]
+XOR DX, DX; DIV BX                        Extrae digitos decimales              C[XOR] + C[DIV]
+PUSH DX / POP DX                          Guarda y recupera digitos              C[PUSH] + C[POP]
+INC CX                                    Cuenta digitos                        C[INC]
+CMP AX, 0; JNE DIVIDIR                    Repite division si queda cociente     C[CMP] + C[JNE]
+ADD DL, '0'                               Convierte digito a ASCII               C[ADD] = 1
+MOV AH, 2; INT 21h                        Imprime un digito                     C[MOV] + C[INT]
+LOOP IMPRIMIR_DIGITO                      Repite impresion de digitos            C[LOOP]
+RET                                      Regresa de la rutina                 C[RET]
+
+FRECUENCIA DE OPERACIONES REPETIDAS
+-----------------------------------
+N = cantidad total de digitos ingresados en las cuatro calificaciones (1 a 3
+por calificacion, si se ingresan valores de 0 a 100).
+D = cantidad de digitos del promedio entero mostrado (1 a 3).
+
+La rutina LEER_NUMERO ejecuta por cada digito:
+- SUB AL, '0': N veces, costo N x C[SUB].
+- MUL DX: N veces, costo N x C[MUL].
+- ADD AX, CX: N veces, costo conocido N x 1.
+
+La rutina IMPRIMIR_NUMERO ejecuta por cada digito del promedio:
+- ADD DL, '0': D veces, costo conocido D x 1.
+- DIV BX, PUSH/POP y LOOP/CMP/saltos: se repiten según D y su costo no está
+  especificado en la tabla entregada.
+
+RESULTADO
+---------
+Subtotal numérico que sí se puede calcular con los costos proporcionados:
+25 + N + D
+
+Costo total del programa:
+25 + N + D + suma de los costos C[op] de MOV, LEA, INT, CALL, RET, CMP, saltos,
+SUB, MUL, DIV, XOR, PUSH, POP, INC y LOOP, considerando sus repeticiones.
+
+El subtotal incluye las cargas y escrituras de las calificaciones y del promedio,
+las sumas del promedio y las sumas de acumulación de los dígitos. El costo total
+exacto requiere una tabla de costos que incluya las instrucciones restantes de
+8086 y el número de caracteres que se teclea.
