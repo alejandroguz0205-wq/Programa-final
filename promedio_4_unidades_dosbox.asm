@@ -1,18 +1,16 @@
-; Fuente ensamblable para MASM/TASM en DOSBox.
-; Ejemplo TASM: TASM PROMEDIO_4_UNIDADES_DOSBOX.ASM
-;             TLINK PROMEDIO_4_UNIDADES_DOSBOX.OBJ
-; Ejecutar:   PROMEDIO_4_UNIDADES_DOSBOX.EXE
+; Fuente ensamblable para MASM/TASM/EMU8086 en DOSBox.
+INCLUDE libreria.lib
 .MODEL SMALL
 .STACK 100h
 
 .DATA
-msg1 DB 'Ingresa la calificacion de U1 (0-100): $'
-msg2 DB 0Dh,0Ah,'Ingresa la calificacion de U2 (0-100): $'
-msg3 DB 0Dh,0Ah,'Ingresa la calificacion de U3 (0-100): $'
-msg4 DB 0Dh,0Ah,'Ingresa la calificacion de U4 (0-100): $'
-msgProm DB 0Dh,0Ah,'Promedio: $'
-msgPasa DB 0Dh,0Ah,'Felicidades, pasaste!!$'
-msgNoPasa DB 0Dh,0Ah,'Suerte para la proxima!!$'
+msg1      DB 'Ingresa la calificacion de U1 (0-100): $'
+msg2      DB 'Ingresa la calificacion de U2 (0-100): $'
+msg3      DB 'Ingresa la calificacion de U3 (0-100): $'
+msg4      DB 'Ingresa la calificacion de U4 (0-100): $'
+msgProm   DB 'Promedio: $'
+msgPasa   DB 'Felicidades, pasaste!!$'
+msgNoPasa DB 'Suerte para la proxima!!$'
 
 u1 DW ?
 u2 DW ?
@@ -25,31 +23,30 @@ MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
 
-    ; Leer y guardar calificacion de U1
-    LEA DX, msg1
-    MOV AH, 9
-    INT 21h
+    ; Dibujar marco (xi=2, xf=76, yi=1, yf=20)
+    marco 2, 76, 1, 20, '~'
+
+    ; Leer y guardar calificacion de U1 (x=5, y=3)
+    gotoxy 5, 3
+    muestra msg1
     CALL LEER_NUMERO
     MOV u1, AX
 
-    ; Leer y guardar calificacion de U2
-    LEA DX, msg2
-    MOV AH, 9
-    INT 21h
+    ; Leer y guardar calificacion de U2 (x=5, y=5)
+    gotoxy 5, 5
+    muestra msg2
     CALL LEER_NUMERO
     MOV u2, AX
 
-    ; Leer y guardar calificacion de U3
-    LEA DX, msg3
-    MOV AH, 9
-    INT 21h
+    ; Leer y guardar calificacion de U3 (x=5, y=7)
+    gotoxy 5, 7
+    muestra msg3
     CALL LEER_NUMERO
     MOV u3, AX
 
-    ; Leer y guardar calificacion de U4
-    LEA DX, msg4
-    MOV AH, 9
-    INT 21h
+    ; Leer y guardar calificacion de U4 (x=5, y=9)
+    gotoxy 5, 9
+    muestra msg4
     CALL LEER_NUMERO
     MOV u4, AX
 
@@ -63,29 +60,29 @@ MAIN PROC
     XOR AH, AH
     MOV promedio, AX
 
-    ; Mostrar el promedio
-    LEA DX, msgProm
-    MOV AH, 9
-    INT 21h
+    ; Mostrar el promedio (x=5, y=12)
+    gotoxy 5, 12
+    muestra msgProm
     MOV AX, promedio
     CALL IMPRIMIR_NUMERO
+
+    ; Posicionar cursor para el resultado final (x=5, y=14)
+    gotoxy 5, 14
 
     ; Aprobar si el promedio es mayor que 69
     MOV AX, promedio
     CMP AX, 70
     JAE APROBADO
 
-    LEA DX, msgNoPasa
-    MOV AH, 9
-    INT 21h
+    muestra msgNoPasa
     JMP FIN
 
 APROBADO:
-    LEA DX, msgPasa
-    MOV AH, 9
-    INT 21h
+    muestra msgPasa
 
 FIN:
+    ; Mover cursor debajo del marco antes de salir
+    gotoxy 0, 21
     MOV AH, 4Ch
     INT 21h
 MAIN ENDP
@@ -146,4 +143,3 @@ IMPRIMIR_DIGITO:
 IMPRIMIR_NUMERO ENDP
 
 END MAIN
-
